@@ -5,8 +5,8 @@ const capability = {
 	"browserName": "Chrome",
 	"browserVersion": "122.0",
 	"LT:Options": {
-    "user": "mukeshotwani.50",
-    "accessKey": "po9WNsa4fyaDoDaO78fMXMiWr6wlnoXZZllgq3frmg2eJzeVz4",
+    "user": "karadbalaji00",
+    "accessKey": "LT_p6tLIzMYF8m74EKT7nwguakn4aZdszfGVtMQnyOLI9C3lZt",
 		"video": true,
 		"platform": "Windows 10",
 		"tunnel": false,
@@ -18,15 +18,24 @@ const capability = {
 	}
 }
 
-test('has title', async () => 
+test.only('has title', async () => 
 {
-  const browser=await chromium.connect({
-    wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capability))}`
-  })
-  const page = await browser.newPage()
+  try {
+    console.log('Attempting to connect to LambdaTest...');
+    const browser = await chromium.connect({
+      wsEndpoint: `wss://cdp.lambdatest.com/playwright?capabilities=${encodeURIComponent(JSON.stringify(capability))}`,
+      timeout: 60000  // Increase timeout to 60 seconds
+    });
+    console.log('Connected successfully!');
+    const page = await browser.newPage()
 
   await page.goto('https://playwright.dev/');
 
   // Expect a title "to contain" a substring.
   await expect(page).toHaveTitle(/Playwright/);
+  await browser.close();
+  } catch (error) {
+    console.error('Connection error:', error.message);
+    throw error;
+  }
 });
